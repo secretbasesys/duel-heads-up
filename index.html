@@ -2682,6 +2682,7 @@ body.four-color .card.s3 { color: #17804d; }
   const $ = function (id) { return document.getElementById(id); };
   const esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   const fmt = Eng.fmt;
+  function img(k) { const A = root.DH_ASSETS; return (A && A[k]) ? A[k] : ('assets/' + k + '.webp'); }
 
   let timers = { ai: null, runout: null, auto: null, banner: null, bubble: null };
   let raiseOpen = false, raiseLg = null, raiseAmt = 0;
@@ -2744,7 +2745,7 @@ body.four-color .card.s3 { color: #17804d; }
       const cleared = !!(cl.bo1 || cl.bo3);
       const isNext = unlocked && !cleared;
       return '<div class="rival-card ' + (cleared ? 'cleared ' : '') + (unlocked ? '' : 'locked ') + (isNext ? 'next' : '') + '" data-rival="' + r.id + '">' +
-        '<div class="rc-pic"><img src="assets/' + r.portrait + '.webp" alt=""><span class="rc-no">R' + r.no + '</span></div>' +
+        '<div class="rc-pic"><img src="' + img(r.portrait) + '" alt=""><span class="rc-no">R' + r.no + '</span></div>' +
         '<div class="rc-body">' +
           '<div class="rc-name"><b>' + esc(r.name) + '</b><span class="rc-style">' + esc(r.styleName) + '</span></div>' +
           '<div class="rc-nick">' + esc(r.nick) + ' · 레이팅 ' + r.rating + '</div>' +
@@ -2781,7 +2782,7 @@ body.four-color .card.s3 { color: #17804d; }
         '<div class="rank-mini"><div><b>' + elo.w + '-' + elo.l + '</b><span>승-패</span></div><div><b>' + elo.peak + '</b><span>최고 레이팅</span></div><div><b>' + Math.round(elo.w / Math.max(1, elo.w + elo.l) * 100) + '%</b><span>매치 승률</span></div></div>' +
       '</div>' +
       '<div class="sec-title">매칭 상대</div>' +
-      '<div class="opp-card"><img src="assets/' + opp.portrait + '.webp" alt=""><div class="oc-b"><b>' + esc(opp.name) + '</b><small>' + esc(opp.nick) + ' · ' + esc(opp.styleName) + '</small></div><span>레이팅 ' + opp.rating + '</span></div>' +
+      '<div class="opp-card"><img src="' + img(opp.portrait) + '" alt=""><div class="oc-b"><b>' + esc(opp.name) + '</b><small>' + esc(opp.nick) + ' · ' + esc(opp.styleName) + '</small></div><span>레이팅 ' + opp.rating + '</span></div>' +
       '<button class="big-btn" id="btnRankStart">랭크 매치 시작 — ' + esc(opp.name) + '</button>' +
       '<div class="sec-title">티어 6단계</div>' + tiers +
       '<div class="sec-title">최근 랭크전</div>' + hist;
@@ -2798,7 +2799,7 @@ body.four-color .card.s3 { color: #17804d; }
         '<div class="spot-top"><div class="spot-ico">' + th.icon + '</div><div><b>' + esc(th.name) + '</b><small>' + dp.dateKey + ' · 오늘의 스팟</small></div></div>' +
         '<div class="spot-rows">' +
           '<div class="spot-row"><span class="sr-k">주제</span><div class="sr-v">' + esc(th.name) + '<small>' + esc(th.tip) + '</small></div></div>' +
-          '<div class="spot-row"><span class="sr-k">상대</span><img src="assets/' + rival.portrait + '.webp" alt=""><div class="sr-v">' + esc(rival.name) + '<small>' + esc(rival.styleName) + ' · 레이팅 ' + rival.rating + '</small></div></div>' +
+          '<div class="spot-row"><span class="sr-k">상대</span><img src="' + img(rival.portrait) + '" alt=""><div class="sr-v">' + esc(rival.name) + '<small>' + esc(rival.styleName) + ' · 레이팅 ' + rival.rating + '</small></div></div>' +
           '<div class="spot-row"><span class="sr-k">스택</span><div class="sr-v">' + dp.stackBB + 'BB (' + fmt(dp.stackBB * 100) + ')<small>블라인드 50/100 · 8핸드마다 상승</small></div></div>' +
           '<div class="spot-row"><span class="sr-k">핸드</span><div class="sr-v">' + dp.hands + '핸드 · 단판<small>스택이 바닥나면 그대로 종료</small></div></div>' +
         '</div>' +
@@ -2858,7 +2859,7 @@ body.four-color .card.s3 { color: #17804d; }
         const hh = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
         const modeTxt = h.mode === 'ladder' ? '사다리' : (h.mode === 'rank' ? '랭크' : '스팟');
         const sub = h.ss || (Eng.STREET_KO[h.streetReached] || '') + ' · 팟 ' + fmt(h.pot) + ' · ' + (h.heroHand || (h.type === 'fold' ? '폴드 승부' : ''));
-        return '<button class="hist-item" data-hi="' + i + '"><img src="assets/' + (h.portrait || 'ai_henri') + '.webp" alt="">' +
+        return '<button class="hist-item" data-hi="' + i + '"><img src="' + img(h.portrait || 'ai_henri') + '" alt="">' +
           '<div class="hi-body"><b>' + res + ' · ' + esc(h.rivalName) + ' <span style="font-weight:400;color:#8fa1b8;font-size:10.5px">' + modeTxt + ' · ' + hh + '</span></b><small>' + esc(sub) + '</small></div>' +
           '<span class="hi-net ' + cls + '">' + (h.net >= 0 ? '+' : '') + fmt(h.net) + '<br><span style="font-weight:600;font-size:10px;color:#8fa1b8">' + (h.bbNet >= 0 ? '+' : '') + h.bbNet.toFixed(1) + 'BB</span></span></button>';
       }).join('');
@@ -2998,7 +2999,7 @@ body.four-color .card.s3 { color: #17804d; }
     document.body.classList.toggle('four-color', !!m.settings.fourColor);
     // 좌석 (rival)
     const ai = T.seats[1], hero = T.seats[0];
-    $('rivalPic').src = 'assets/' + T.rival.portrait + '.webp';
+    $('rivalPic').src = img(T.rival.portrait);
     $('rivalName').textContent = T.rival.name;
     $('rivalStyle').textContent = T.rival.styleName;
     $('rivalStack').textContent = fmt(ai.stack);
