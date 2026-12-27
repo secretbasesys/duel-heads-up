@@ -4,7 +4,7 @@
 > **변형 기믹 0% · HP 바 0% · 진짜 정통 노리밋 텍사스 홀덤(NLH) 1:1 헤즈업 100%** — 오직 두 장의 홀카드와 다섯 장의 커뮤니티 카드.
 
 - 플레이: https://secretbasesys.github.io/duel-heads-up/
-- 단일 파일: `downloads/duel-heads-up.html` (모든 CSS·JS·생성 아트 18종·서브셋 폰트 인라인, 오프라인 실행 가능, **998,167 B = 0.95 MB**)
+- 단일 파일: `downloads/duel-heads-up.html` (모든 CSS·JS·생성 아트 18종·서브셋 폰트 인라인, 오프라인 실행 가능, **998,481 B = 0.95 MB**)
 - 저장 키: `dh_save_v1` (자동 저장 · 사다리/ELO/오늘의 스팟/통계/업적/최근 30핸드)
 
 ## 처음 켜자마자 — 설명서 없이 1탭
